@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>32 Unsolved Problems</title>
+<meta name="claude:search" content="A browsable guide to 32 famous unsolved problems in mathematics, computer science, physics and life sciences. Each card explains the problem, when it began, why it is still open and how far we have come. Includes search, field filters, sorting, a progress meter, prize tags, bookmarks and a timeline. Similar to an encyclopedia of open questions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f1f3f8;--sf:#fff;--tx:#14213a;--mt:#5a6784;--ln:#d8deea;--ac:#1f7a8c;--gd:#a86a00;--gdbg:#fbeccb;--bar:#e3e8f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--sf:#16213a;--tx:#e8edf8;--mt:#9aa8c6;--ln:#2a3858;--ac:#5cc8d9;--gd:#f2c14e;--gdbg:#3a2f12;--bar:#26335366;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1526;--sf:#16213a;--tx:#e8edf8;--mt:#9aa8c6;--ln:#2a3858;--ac:#5cc8d9;--gd:#f2c14e;--gdbg:#3a2f12;--bar:#26335366;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+h1{font:600 clamp(28px,6vw,40px)/1.1 Georgia,"Iowan Old Style",serif;margin:8px 0 6px}
+.sub{color:var(--mt);margin:0 0 16px}
+.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,select,input{font:inherit;color:var(--tx)}
+.tab,.chip{border:1px solid var(--ln);background:var(--sf);border-radius:20px;padding:6px 14px;cursor:pointer}
+.tab[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+:root:not([data-theme="light"]) .tab[aria-pressed="true"],:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#04202a}
+.row{display:flex;gap:8px;margin-bottom:12px}
+input,select{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:9px 12px}
+input{flex:1;min-width:0}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.count{color:var(--mt);font-size:14px;margin:4px 0 10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;position:relative}
+.head{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 56px 14px 16px;cursor:pointer}
+.head:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:14px}
+.nm{font:600 19px/1.25 Georgia,"Iowan Old Style",serif}
+.meta{color:var(--mt);font-size:14px;margin:3px 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:var(--gdbg);color:var(--gd);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600}
+.bar{height:8px;background:var(--bar);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:5px}
+.pl{font-size:13px;color:var(--mt);margin-top:4px}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mt);border-radius:50%}
+.heart[aria-pressed="true"]{color:#d6336c}
+.det{padding:0 16px 14px;border-top:1px solid var(--ln)}
+.det h3{font-size:15px;margin:14px 0 2px;color:var(--ac)}
+.det p{margin:0;max-width:62ch}
+.tl{border-left:2px solid var(--ln);margin-left:6px;padding-left:16px}
+.tl .yr{font:600 14px Georgia,serif;color:var(--ac);margin:14px 0 4px;position:relative}
+.tl .yr::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.empty{text-align:center;color:var(--mt);padding:36px 10px}
+.note{color:var(--mt);font-size:13px;margin-top:20px}.det ul{margin:0;padding-left:20px}.det li{margin:2px 0}.det a{color:var(--ac)}.rel{display:flex;gap:6px;flex-wrap:wrap}.rel button{border:1px solid var(--ln);background:var(--bg);border-radius:16px;padding:3px 12px;cursor:pointer;font-size:14px}.pod{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pod button{border:1px solid var(--ln);background:var(--bg);border-radius:16px;padding:3px 12px;cursor:pointer}.qo{display:block;width:100%;text-align:left;margin-bottom:8px;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>32 Unsolved Problems</h1>
+<p class="sub">Open questions that the best minds have not answered yet. Tap a card to see why.</p>
+<div class="tabs" id="tabs"></div>
+<div class="row"><input id="q" type="search" placeholder="Search problems" aria-label="Search problems"><select id="so" aria-label="Sort by"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">A to Z</option><option value="pr">Closest to solved</option></select></div>
+<div class="chips" id="chips"></div>
+<div id="pod"></div><div class="count" id="count"></div>
+<div id="list"></div>
+<p class="note">Progress bars are our rough estimates of how far we have come, not scientific measurements. Years are when the problem was first clearly posed.</p>
+</main>
+<script>
+var F={M:"Mathematics",C:"Computer science",P:"Physics & cosmos",L:"Life & mind"};
+var CL="$1,000,000 Clay prize";
+var D=[
+["Riemann Hypothesis","M",1859,15,1,"Prime numbers look random, but their pattern is tied to a special function. Riemann guessed that all its interesting zeros lie on one straight line.","Nobody has found a proof that covers infinitely many zeros, and computer checks can never be enough. It needs new ideas linking number theory and analysis.","Computers have checked more than 10 trillion zeros, and all are on the line. Hardy proved in 1914 that infinitely many are."],
+["Goldbach Conjecture","M",1742,15,0,"Every even number bigger than 2 is the sum of two primes (like 28 = 5 + 23). Goldbach asked Euler about it in a letter.","Primes are defined by multiplication, but this question is about addition. Mixing the two is very hard, and no tool controls primes tightly enough.","Checked by computer up to about 4 × 10¹⁸. In 2013 Helfgott proved the weaker version for odd numbers. Chen (1973) came close for even ones."],
+["Twin Prime Conjecture","M",1846,25,0,"Are there infinitely many pairs of primes that differ by 2, like 11 and 13 or 17 and 19?","Sieve methods cannot tell a gap of 2 apart from other small gaps (the “parity problem”).","In 2013 Yitang Zhang showed infinitely many prime pairs differ by less than 70 million. Teamwork cut that to 246. Reaching 2 is still far."],
+["Collatz Conjecture","M",1937,15,0,"Pick a number. If even, halve it. If odd, multiply by 3 and add 1. Repeat. Does every start reach 1?","The rule mixes multiplying and dividing, so numbers behave like random walks. No structure has been found that forces them down to 1.","Every number up to about 2⁶⁸ has been checked. In 2019 Terence Tao proved that almost all numbers get very close to 1."],
+["Navier–Stokes Equations","M",1822,10,1,"These equations describe how water and air move. In 3D, can solutions always stay smooth, or can they blow up in finite time?","Fluid motion is nonlinear, and tiny swirls feed bigger ones. We can neither rule out a blow-up nor build one.","Solved in 2D. Leray (1934) proved rough “weak” solutions exist in 3D. Smooth ones are guaranteed only for short times."],
+["Hodge Conjecture","M",1950,10,1,"A claim about shapes defined by equations: certain abstract “holes” in them can be built from simpler pieces made of equations.","It links algebra, geometry and topology, which speak different languages. No method translates between them well enough yet.","Proved in special cases, such as low dimensions. A version using whole numbers was shown false in 1961, which narrowed the target."],
+["Birch & Swinnerton-Dyer","M",1965,25,1,"Elliptic curves are equations like y² = x³ + ax + b. The conjecture links how many fraction solutions one has to a number from a special function.","There is no general method to find all the solutions, and the link between the two sides is proven only in limited cases.","Proven when the answer is 0 or 1 (Gross, Zagier, Kolyvagin, 1980s). Higher cases remain open."],
+["Yang–Mills Mass Gap","M",1954,10,1,"Yang–Mills theory describes forces inside atoms. The task: prove the theory is mathematically consistent and its particles have a minimum mass above zero.","Physicists use it daily, but making it rigorous in 4D needs new mathematics.","Computer simulations show the mass gap. Rigorous proofs exist only in lower dimensions."],
+["Odd Perfect Numbers","M",-300,10,0,"A perfect number equals the sum of its proper divisors (6 = 1 + 2 + 3). All known examples are even. Does an odd one exist?","Nobody can build one, and nobody can prove it impossible. Strict conditions pile up but never reach a contradiction.","Any odd one must be larger than 10¹⁵⁰⁰ and have at least 10 different prime factors."],
+["P vs NP","C",1971,5,1,"If a puzzle’s answer can be checked quickly, can it also be found quickly? Most experts think no, but it is unproven.","We would have to prove that no clever fast method exists. Known proof techniques have been shown unable to do this.","Thousands of problems were shown equally hard (Karp, 1972). The proof barriers are well understood, but a way past them is not."],
+["Unique Games Conjecture","C",2002,40,0,"Subhash Khot’s claim about how well computers can approximate answers to a certain kind of puzzle. If true, it settles the best possible approximation for many problems.","It needs a proof about very structured puzzles, and the best tools fall just short.","In 2018 the “2-to-2 games” theorem, a weaker form, was proven."],
+["Matrix Multiplication Exponent","C",1969,30,0,"Multiplying two n × n grids of numbers takes about n³ steps the school way. What is the true minimum exponent? Could it be close to 2?","Each gain needs a cleverer way to split the work, and gains are now tiny. There is no matching lower bound.","Strassen (1969) got below 3. Since then the best exponent has dropped to about 2.37."],
+["Dark Matter","P",1933,30,0,"Galaxies spin and cluster as if they had far more mass than we can see. About 85% of matter seems invisible.","It does not shine or block light, so we only see it through gravity. Detectors built to catch its particles have found nothing yet.","Evidence is strong from many angles (galaxy spins, lensing, the early universe). Candidate particles are narrowed but not found."],
+["Dark Energy","P",1998,15,0,"Distant supernovae showed the universe’s expansion is speeding up. Something called dark energy seems to cause it and makes up about 70% of everything.","We have no theory of what it is. The simplest idea, the energy of empty space, predicts a value far too large.","New surveys such as DESI and Euclid measure expansion more precisely, and some hint it may change over time."],
+["Quantum Gravity","P",1930,15,0,"Quantum physics explains the very small and general relativity explains gravity. They do not fit together, especially in black holes and at the Big Bang.","The effects appear only at scales far beyond our experiments, so there is almost no data to test ideas against.","String theory and loop quantum gravity are promising but untested. Hawking radiation (1974) gave key clues."],
+["Matter–Antimatter Asymmetry","P",1967,20,0,"The Big Bang should have made equal matter and antimatter, which would wipe each other out. Yet the universe is made of matter.","The known differences between matter and antimatter are about a billion times too small to explain it.","CP violation was found in 1964 and measured at CERN. Experiments still search for new sources."],
+["Hierarchy Problem","P",1979,10,0,"Why is gravity so much weaker than the other forces? Why is the Higgs particle so light instead of being pushed up by quantum effects?","Explaining it needs new particles or symmetry, and the Large Hadron Collider has not found them.","Supersymmetry and extra dimensions were proposed. Many simple versions have been ruled out by LHC data."],
+["Measurement Problem","P",1927,15,0,"Quantum objects can be in many states at once, but when we measure them we always see one. What counts as a measurement, and what really happens?","Every interpretation predicts the same experimental results, so experiments cannot tell them apart.","Copenhagen, many-worlds, pilot-wave and collapse models exist. Experiments on larger objects test collapse models."],
+["Arrow of Time","P",1872,30,0,"The basic laws of physics work the same forwards and backwards, yet eggs break but never unbreak. Why does time have a direction?","The answer seems to need a very ordered start to the universe, and we do not know why it began that way.","Boltzmann tied it to entropy (1872). Today the “past hypothesis” is the leading idea, but it is an assumption."],
+["Hubble Tension","P",2013,35,0,"Two ways of measuring how fast the universe expands disagree: about 67 from early-universe light and about 73 from nearby stars (km/s per megaparsec).","Both methods have been checked many times. Either there is a hidden error or new physics.","JWST has backed the nearby-star measurements, so simple errors look less likely. Proposed new physics is not yet convincing."],
+["High-Temperature Superconductivity","P",1986,30,0,"Some materials carry electricity with zero loss when cooled. Could we make one that works at room temperature and normal pressure?","We do not fully understand why cuprate superconductors work, so we cannot design better ones from theory.","Cuprates were found in 1986. Hydrides under extreme pressure reached near room temperature, but not at everyday pressure."],
+["Fermi Paradox","P",1950,5,0,"The galaxy is old and huge, so intelligent life should have appeared elsewhere. Then where is everyone?","We have searched only a tiny part of space, and we do not know how likely life or intelligence is.","Thousands of planets have been found around other stars, many in habitable zones. No sign of life yet."],
+["Cosmic Inflation","P",1980,40,0,"The idea that the universe expanded incredibly fast in its first tiny fraction of a second, which explains why it looks so smooth and flat.","The best proof would be ripples in space called primordial gravitational waves, and they have not been detected.","Predictions about the cosmic microwave background match observations well. A 2014 detection claim (BICEP2) was withdrawn."],
+["Origin of Life","L",1924,25,0,"How did non-living chemicals turn into the first living cells about 4 billion years ago?","Early Earth is gone and no rock records that moment. Chemistry must go from simple molecules to self-copying systems.","The 1952 Miller–Urey experiment made amino acids from simple gases. The RNA-world idea is promising, but no one has made life from scratch."],
+["Consciousness","L",1995,10,0,"Why do brain processes come with the feeling of being someone, like seeing red or feeling pain? David Chalmers called this the “hard problem.”","We cannot agree on what would count as an explanation, and experience cannot be measured from outside.","Scientists have found brain activity linked to awareness, but competing theories remain untested against each other."],
+["Why We Age","L",1952,30,0,"Why do bodies wear out and die, even though cells can repair themselves?","Aging has many causes working together, and tests in humans take decades.","In animals, diet, genes and some drugs extend life. Whether this works safely in people is unknown."],
+["Cure for Cancer","L",1971,45,0,"Cancer is many diseases in which cells grow out of control. Can we cure all of them?","Tumors keep mutating and can resist drugs, and each cancer type has different causes.","Survival has risen a lot for many types thanks to early detection, targeted drugs and immunotherapy. Some cancers are still often deadly."],
+["Alzheimer’s Disease","L",1906,30,0,"A brain disease that destroys memory and thinking. Doctors can slow it a little but cannot stop or reverse it.","Brain changes start 15–20 years before symptoms, the exact cause is unclear, and living brains are hard to study.","Drugs that clear amyloid (such as lecanemab, approved 2023) slow decline modestly."],
+["Why We Sleep","L",1953,30,0,"Every animal sleeps, even though it is risky. What is sleep truly for?","Sleep probably does several jobs (memory, cleaning, repair), which are hard to separate.","REM sleep was found in 1953, and the brain’s waste-clearing system was described in 2012. Memory roles are well supported."],
+["Universal Flu Vaccine","L",1933,35,0,"Flu shots must be updated yearly because the virus changes. Could one shot protect against all strains for years?","The virus’s surface proteins mutate fast, and the immune system targets the parts that change most.","Antibodies against the stable stem of the virus protein have been found, and several candidate vaccines are in trials."],
+["Origin of Language","L",1866,10,0,"How did humans first start to speak? The topic was so speculative that a Paris society banned papers on it in 1866.","Speech leaves no fossils, and it began at least tens of thousands of years ago.","Genes, fossils and animal communication give clues, but there is no agreed story."],
+["How Memories Are Stored","L",1904,40,0,"How does the brain keep a memory for years? Richard Semon called the physical trace an “engram” in 1904.","A memory is spread across many cells, and the brain changes constantly, so locating one is hard.","In 2012 Tonegawa’s lab found and switched on engram cells in mice. How memories last for decades is still unknown."]
+].map(function(a,i){return{id:i,n:a[0],f:a[1],y:a[2],p:a[3],z:a[4],w:a[5],s:a[6],g:a[7]}});
+var X=[
+["A proof would sharpen what we know about how primes are spread. Hundreds of results in number theory assume it is true.","Bernhard Riemann, G. H. Hardy, Alan Turing","Alan Turing designed a machine to compute zeros of this function."],
+["It tests how well we understand the link between adding and multiplying whole numbers.","Christian Goldbach, Leonhard Euler, Harald Helfgott","A $1 million publisher’s prize for a proof, offered in 2000, expired unclaimed in 2002."],
+["It would show whether primes keep appearing close together forever.","Alphonse de Polignac, Yitang Zhang, James Maynard","Zhang was a little-known lecturer when he made his 2013 breakthrough."],
+["A tiny rule with a huge unknown. It shows how simple rules can hide deep difficulty.","Lothar Collatz, Terence Tao","Paul Erdős is said to have remarked that mathematics may not be ready for such problems."],
+["Weather forecasts, aircraft design and pipelines all use these equations, yet we cannot prove they always behave.","Claude-Louis Navier, George Stokes, Jean Leray","Richard Feynman called turbulence the most important unsolved problem of classical physics."],
+["It would show a deep unity between algebra and geometry.","W. V. D. Hodge, Solomon Lefschetz, Pierre Deligne","Hodge presented it at the 1950 International Congress of Mathematicians."],
+["Elliptic curves help protect data on phones and the web, so understanding them matters for security.","Bryan Birch, Peter Swinnerton-Dyer, Benedict Gross, Don Zagier, Victor Kolyvagin","The first evidence came from early computer calculations in Cambridge in the 1960s."],
+["It underlies the Standard Model, which explains most of the particles we know.","Chen Ning Yang, Robert Mills, Arthur Jaffe, Edward Witten","Most of the mass of everyday matter comes from the energy of forces like these inside protons."],
+["It is one of the oldest open questions in mathematics, more than 2,000 years old.","Euclid, Leonhard Euler, Pascal Ochem","Euler showed in the 1700s that any odd perfect number must have a very special form."],
+["A yes would break most of today’s encryption and make many hard tasks, like planning routes, easy.","Stephen Cook, Richard Karp, Leonid Levin","Cook and Levin found the key idea independently, on opposite sides of the Iron Curtain."],
+["If true, it explains why many optimization problems cannot be solved better than known methods.","Subhash Khot, Dor Minzer, Muli Safra","Khot won the 2014 Nevanlinna Prize largely for this work."],
+["Matrix multiplication drives AI, graphics and simulations, so faster methods speed up all of them.","Volker Strassen, Virginia Vassilevska Williams, François Le Gall","In 2022 an AI system called AlphaTensor found new faster ways to multiply small matrices."],
+["It shaped how galaxies formed. Without it we cannot explain the structure of the universe.","Fritz Zwicky, Vera Rubin","Vera Rubin’s galaxy measurements in the 1970s convinced many scientists it was real."],
+["It may decide the universe’s fate: endless expansion or something else.","Saul Perlmutter, Brian Schmidt, Adam Riess","The three won the 2011 Nobel Prize in Physics for the discovery."],
+["It is needed to understand the inside of black holes and the first moment of the universe.","Stephen Hawking, Carlo Rovelli, Edward Witten","Quantum gravity matters at the Planck length, about 10⁻³⁵ metres, far smaller than any atom."],
+["It explains why stars, planets and people exist at all.","Andrei Sakharov, James Cronin, Val Fitch","In 1967 Sakharov listed three conditions needed to create the imbalance."],
+["It is a clue to what lies beyond the Standard Model of particle physics.","Steven Weinberg, Leonard Susskind, Gerard ’t Hooft","The Higgs boson was found in 2012, but that did not solve this puzzle."],
+["It is about what reality is made of, and it matters for building quantum computers.","Niels Bohr, Erwin Schrödinger, Hugh Everett","Schrödinger’s cat (1935) was meant to show how strange the issue is."],
+["It may explain why we remember the past but not the future.","Ludwig Boltzmann, Arthur Eddington, Roger Penrose","Eddington coined the phrase “arrow of time” in 1927."],
+["It may be the first crack in the standard model of cosmology.","Adam Riess, Wendy Freedman, Edwin Hubble","The two values differ by only about 8%, but the gap is statistically strong."],
+["Room-temperature superconductors could mean lossless power lines and cheap magnetic-levitation trains.","Georg Bednorz, Alex Müller, Paul Chu","Bednorz and Müller won the Nobel Prize in 1987, just a year after their discovery."],
+["The answer tells us whether we are rare, alone, or in danger.","Enrico Fermi, Frank Drake, Carl Sagan","Fermi is said to have asked his famous question casually over lunch."],
+["It explains how the huge structure of the universe grew from tiny early quantum ripples.","Alan Guth, Andrei Linde, Alexei Starobinsky","Guth was led to the idea while thinking about why we see no magnetic monopoles."],
+["It would tell us whether life is common or rare in the universe.","Alexander Oparin, Stanley Miller, Harold Urey","Miller’s 1952 apparatus was only a few glass flasks, yet it made amino acids."],
+["It matters for animal rights, for AI, and for caring for patients who seem unresponsive.","David Chalmers, Christof Koch, Giulio Tononi","In 2023 Christof Koch lost a 25-year bet to Chalmers that the brain basis of consciousness would be found."],
+["Age is the biggest risk factor for most major diseases.","Peter Medawar, Leonard Hayflick, Cynthia Kenyon","In the 1990s Kenyon’s lab doubled the lifespan of worms by changing a single gene."],
+["Cancer causes about one in six deaths worldwide.","Sidney Farber, Robert Weinberg, James Allison","Allison shared the 2018 Nobel Prize for cancer immunotherapy."],
+["More than 50 million people worldwide live with dementia.","Alois Alzheimer, Auguste Deter","Alzheimer first described the disease in 1906 from a patient named Auguste Deter."],
+["Poor sleep is linked to heart disease, diabetes and weaker memory.","Eugene Aserinsky, Nathaniel Kleitman, Maiken Nedergaard","Dolphins sleep with one half of the brain at a time."],
+["Flu kills hundreds of thousands of people each year and could cause another pandemic.","Wilson Smith, Peter Palese, Florian Krammer","The 1918 flu pandemic killed an estimated 50 million people."],
+["Language is a key part of what makes us human.","Noam Chomsky, Steven Pinker, Michael Tomasello","Some scientists think language began with gestures before speech."],
+["It could help treat memory loss and explain diseases like Alzheimer’s.","Richard Semon, Karl Lashley, Susumu Tonegawa","Lashley searched for decades for the engram in rats and never found it."]
+];
+var Y=[
+['Primes are numbers like 2, 3, 5 and 7 that cannot be split up. They seem to appear at random. Riemann found a hidden map that might explain where they are, but nobody can prove the map is right.','Primes help keep online banking secret.','1859|Riemann poses it;1914|Hardy proves infinitely many zeros are on the line;2004|Over 10 trillion zeros checked',[1,2]],
+['Take any even number, like 10. Can you make it by adding two primes? 10 = 3 + 7. It works every time we test, but nobody can prove it always will.','You can test it yourself with a calculator.','1742|Goldbach writes to Euler;1973|Chen proves a close version;2013|Helfgott proves the odd-number version',[0,2]],
+['Some primes are neighbours, like 11 and 13. We keep finding more pairs, but cannot prove they never run out.','Work on it improved how we study gaps between primes.','1846|de Polignac states the idea;2013|Zhang shows gaps below 70 million;2014|Teamwork cuts it to 246',[1,0]],
+['Pick a number. Halve it if even, or triple it and add 1 if odd. Keep going. You always seem to end at 1, but nobody knows if that is always true.','You can try it by hand with your birthday number.','1937|Collatz poses it;2019|Tao proves almost all numbers get close to 1',[1,8]],
+['Stir a glass of water and watch the swirls. They follow equations. Nobody can prove those equations never go wrong in 3D.','Planes, ships and weather forecasts rely on these equations.','1822|Navier writes the equations;1934|Leray proves weak solutions exist;2000|Clay prize announced',[7]],
+['Shapes have hidden holes. The question is whether those holes can always be described using simple equations.','Mostly pure mathematics, but its ideas spread into string theory.','1950|Hodge presents it;1961|Whole-number version shown false;2000|Clay prize announced',[6]],
+['Some curves have solutions you can write as fractions. This asks if we can count them by looking at one special number.','Elliptic curves protect messages in phones and bank apps.','1960s|Birch and Swinnerton-Dyer spot the pattern by computer;1980s|Gross, Zagier and Kolyvagin prove low cases;2000|Clay prize announced',[0,5]],
+['Tiny particles inside atoms are held together by a force. This asks why that force gives the particles weight.','It helps explain why a proton weighs what it does.','1954|Yang and Mills publish the theory;1970s|It joins the Standard Model;2000|Clay prize announced',[4,14]],
+['6 is perfect because 1 + 2 + 3 = 6. Every perfect number we know is even. Is there an odd one hiding somewhere?','Ancient Greeks loved perfect numbers and gave them special meaning.','c. 300 BCE|Euclid studies perfect numbers;1700s|Euler describes the even ones fully;2012|Ochem and Rao show odd ones exceed 10¹⁵⁰',[1]],
+['Think of a Sudoku. Checking a finished one is fast, but solving it can be slow. Is solving always as easy as checking?','If yes, hackers could break most passwords.','1971|Cook defines NP-completeness;1972|Karp lists 21 hard problems;2000|Clay prize announced',[10,11]],
+['Imagine matching pairs where each answer limits the next. This idea says even guessing a good answer is hard.','It helps explain why some scheduling puzzles resist computers.','2002|Khot proposes it;2018|The 2-to-2 games theorem is proved',[9]],
+['Multiplying big grids of numbers takes many steps. Can we do it in far fewer?','Photo filters and AI apps multiply grids all the time.','1969|Strassen beats the school method;1990|Coppersmith and Winograd improve it;2022|AlphaTensor finds new small-size methods',[9]],
+['Galaxies spin so fast they should fly apart. Something invisible must be holding them together.','Without it, the Milky Way would look very different.','1933|Zwicky notices missing mass;1970s|Rubin measures galaxy spins;2006|The Bullet Cluster supports it',[13,19]],
+['The universe is not just growing, it is growing faster. Something unknown is pushing space apart.','Like a ball rolling uphill that speeds up instead of slowing.','1998|Two teams find accelerating expansion;2011|Nobel Prize awarded;2024|DESI hints it may change',[12,19]],
+['Gravity and tiny particles follow different rulebooks. We need one rulebook for both.','It could tell us what is inside a black hole.','1915|Einstein publishes general relativity;1974|Hawking radiation;1980s|String theory takes off',[17,16]],
+['The Big Bang made matter and antimatter in equal parts, which should cancel out. Somehow matter won.','Every star, planet and person is leftover matter.','1928|Dirac predicts antimatter;1964|CP violation found;1967|Sakharov states his conditions',[16,22]],
+['Gravity is incredibly weak compared to magnets. Nobody knows why.','A fridge magnet beats the whole Earth pulling on a paperclip.','1979|The problem takes its modern form;2012|Higgs boson found;2010s|LHC finds no new particles',[14,15]],
+['A tiny particle can be in two places until you look. Why does looking change things?','Quantum computers use this strange behaviour.','1927|Solvay Conference debate;1935|Schrödinger’s cat;1957|Everett proposes many worlds',[14,18]],
+['A cup falls and breaks, but never jumps back together. Why does time only go one way?','Ice cubes melt in your drink, but your drink never refreezes them.','1872|Boltzmann’s H-theorem;1927|Eddington names the arrow of time;1979|Penrose proposes an ordered start',[17,22]],
+['Two rulers measure the same distance but give different answers. Either one is wrong, or something new is going on.','It is a puzzle about how fast space grows.','1929|Hubble finds expansion;2013|Early and late measurements start to clash;2024|JWST backs the nearby-star results',[13,12]],
+['Normal wires waste some energy as heat. Superconductors waste none, but must be extremely cold.','Hospital MRI machines already use superconductors.','1911|Superconductivity discovered;1986|Cuprates found;2015|Hydrides superconduct under huge pressure',[17]],
+['Space is huge and old, so aliens should exist. So why have we not met any?','Radio telescopes have listened for signals for about 60 years.','1950|Fermi asks his question;1961|Drake equation;1995|First planet found around a Sun-like star',[23]],
+['Right after the Big Bang, the universe may have blown up like a balloon in a flash.','It explains why the sky looks the same in every direction.','1980|Guth proposes inflation;1992|COBE sees early ripples;2014|BICEP2 claim withdrawn',[13,18]],
+['Long ago there were only chemicals. At some moment they became alive. How?','Scientists try to build simple cells in labs to learn.','1924|Oparin proposes a chemical origin;1952|Miller–Urey experiment;1980s|RNA-world idea spreads',[21,25]],
+['You feel things, like sweet tastes and sore feet. How does a brain made of cells create that feeling?','Doctors test for awareness in patients who cannot speak.','1990|Crick and Koch search for brain signals;1995|Chalmers names the hard problem;2023|Koch loses his bet to Chalmers',[31,28]],
+['Cars rust and bodies age. Why can bodies not fix themselves forever?','Some animals live for centuries, like Greenland sharks.','1952|Medawar frames the problem;1961|Hayflick limit on cell division;1993|Kenyon doubles worm lifespan',[26,27]],
+['Sometimes our own cells forget to stop growing. Doctors can stop many kinds now, but not all.','Many childhood leukemias are now mostly curable.','1971|US declares war on cancer;2011|First immune checkpoint drug approved;2018|Nobel Prize for immunotherapy',[25]],
+['Over many years sticky clumps build up in the brain and nerve cells die. Memory slowly fades.','Researchers are working on early blood tests.','1906|Alzheimer describes the disease;1984|Amyloid protein identified;2023|Lecanemab approved',[31,25]],
+['Every night your body switches off for hours. Scientists still debate exactly why it needs to.','Sleep research helps treat insomnia and sleep apnea.','1937|Sleep stages mapped with EEG;1953|REM sleep discovered;2012|Brain cleaning system described',[31,24]],
+['Flu changes its coat every year, so we need a new shot each time. We want one shot that works on all of them.','Scientists test shots aimed at the part of the virus that does not change.','1918|Pandemic kills about 50 million;1933|Flu virus isolated;2010s|Broadly protective antibodies found',[26]],
+['Animals make sounds, but people use words and grammar. How did that begin?','Studying how children learn words gives clues.','1866|A Paris society bans the topic;1950s|Chomsky’s theories of grammar;2001|FOXP2 gene linked to speech',[24,31]],
+['When you learn something, certain brain cells group together to remember it. We are learning how to find them.','Scientists made mice recall memories by lighting up cells.','1904|Semon names the engram;1950|Lashley’s search;2012|Engram cells switched on in mice',[27,24]]
+];
+var st={q:"",f:"",so:"old",v:"all",open:{},sv:{}};
+try{var r=localStorage.getItem("u32");if(r)st.sv=JSON.parse(r)||{}}catch(e){}
+var qz={};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+function mk(t){var a,b;
+if(t===0||t===3){do{a=pick(D);b=pick(D)}while(a===b||(t===0?a.y===b.y:a.p===b.p));var w=(t===0?a.y<b.y:a.p>b.p)?a:b,g=function(x){return x.n+': '+(t===0?yl(x.y):x.p+'%')};return{q:t===0?'Which problem was posed first?':'Which problem is closer to being solved?',o:shuf([a.n,b.n]),c:w.n,e:g(a)+'. '+g(b)+'.'}}
+if(t===1){a=pick(D);return{q:'Which field does “'+a.n+'” belong to?',o:Object.keys(F).map(function(k){return F[k]}),c:F[a.f],e:a.n+' is in '+F[a.f]+'.'}}
+a=pick(D.filter(function(p){return p.z}));return{q:'Which of these has a $1,000,000 Clay prize?',o:shuf([a.n].concat(shuf(D.filter(function(p){return!p.z})).slice(0,3).map(function(p){return p.n}))),c:a.n,e:'Six problems carry the Clay prize, and '+a.n+' is one of them.'}}
+function newQuiz(){qz={i:0,s:0,a:null,q:[0,1,2,3,0].map(mk)}}
+function quizHtml(){if(!qz.q)newQuiz();
+if(qz.i>=5)return'<div class="card" style="padding:16px"><div class="nm">Your score: '+qz.s+' / 5</div><p><button class="tab" data-v="quiz">Play again</button></p></div>';
+var q=qz.q[qz.i];return'<div class="card" style="padding:16px"><div class="nm">'+esc(q.q)+'</div><div style="margin-top:12px">'+q.o.map(function(o,j){var m=qz.a===null?'':o===q.c?'✓ ':(j===qz.a?'✗ ':'');return'<button class="tab qo" data-a="'+j+'" aria-pressed="'+(qz.a===j)+'">'+m+esc(o)+'</button>'}).join('')+'</div>'+(qz.a===null?'':'<p>'+esc(q.e)+'</p><button class="tab" data-n="1">'+(qz.i<4?'Next question':'See score')+'</button>')+'</div>'}
+function yl(y){return y<0?"c. "+(-y)+" BCE":""+y}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function card(p){var o=st.open[p.id],s=st.sv[p.id];
+return '<article class="card" id="c'+p.id+'"><button class="head" data-o="'+p.id+'" aria-expanded="'+!!o+'"><div class="nm">'+esc(p.n)+'</div><div class="meta"><span>'+F[p.f]+'</span><span>Since '+yl(p.y)+'</span>'+(p.z?'<span class="tag">'+CL+'</span>':'')+'</div><div class="bar" role="img" aria-label="About '+p.p+' percent of the way"><i style="width:'+p.p+'%"></i></div><div class="pl">About '+p.p+'% of the way</div></button><button class="heart" data-s="'+p.id+'" aria-pressed="'+!!s+'" aria-label="Save '+esc(p.n)+'">'+(s?"♥":"♡")+'</button>'+(o?'<div class="det"><h3>What it is</h3><p>'+esc(p.w)+'</p><h3>Why it is still unsolved</h3><p>'+esc(p.s)+'</p><h3>Progress so far</h3><p>'+esc(p.g)+'</p><h3>Why it matters</h3><p>'+esc(X[p.id][0])+'</p><h3>Key people</h3><p>'+esc(X[p.id][1])+'</p><h3>Did you know?</h3><p>'+esc(X[p.id][2])+'</p><h3>Explained simply</h3><p>'+esc(Y[p.id][0])+'</p><h3>Real-life link</h3><p>'+esc(Y[p.id][1])+'</p><h3>Key events</h3><ul>'+Y[p.id][2].split(';').map(function(e){var a=e.split('|');return'<li><b>'+esc(a[0])+'</b> '+esc(a[1])+'</li>'}).join('')+'</ul><h3>Related problems</h3><p class="rel">'+Y[p.id][3].map(function(r){return'<button data-r="'+r+'">'+esc(D[r].n)+'</button>'}).join('')+'</p><h3>Learn more</h3><p><a href="https://en.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(p.n)+'" target="_blank" rel="noopener">Read on Wikipedia</a> · <a href="https://www.youtube.com/results?search_query='+encodeURIComponent(p.n+' explained')+'" target="_blank" rel="noopener">Watch videos</a></p></div>':'')+'</article>'}
+function render(){
+var l=D.filter(function(p){return(!st.f||p.f===st.f)&&(st.v!=="saved"||st.sv[p.id])&&(p.n+" "+p.w+" "+F[p.f]).toLowerCase().indexOf(st.q.toLowerCase())>-1});
+var so=st.v==="time"?"old":st.so;
+l.sort(function(a,b){return so==="old"?a.y-b.y:so==="new"?b.y-a.y:so==="az"?a.n.localeCompare(b.n):b.p-a.p});
+var h="",ly=null;
+l.forEach(function(p){if(st.v==="time"&&p.y!==ly){h+='<div class="yr">'+yl(p.y)+'</div>';ly=p.y}h+=card(p)});
+if(!l.length)h='<div class="empty">'+(st.v==="saved"&&!Object.keys(st.sv).length?"Nothing saved yet. Tap the heart on a problem to add it here.":"No problems match. Try a different word or field.")+'</div>';
+var el=document.getElementById("list");el.className=st.v==="time"?"tl":"";el.innerHTML=st.v==='quiz'?quizHtml():h;
+document.getElementById("count").textContent=st.v==='quiz'?'Question '+Math.min(qz.i+1,5)+' of 5':l.length+" of 32 problems";
+document.getElementById("so").disabled=st.v==="time";var P=D[Math.floor(Date.now()/864e5)%32];document.getElementById('pod').innerHTML=st.v==='quiz'?'':'<div class="pod">Problem of the day: <button data-r="'+P.id+'">'+esc(P.n)+'</button> <button data-r="'+Math.floor(Math.random()*32)+'">Surprise me</button></div>';
+var tb=[["all","All problems"],["time","Timeline"],["saved","Saved ("+Object.keys(st.sv).length+")"],["quiz","Quiz"]];
+document.getElementById("tabs").innerHTML=tb.map(function(t){return'<button class="tab" data-v="'+t[0]+'" aria-pressed="'+(st.v===t[0])+'">'+t[1]+'</button>'}).join("");
+document.getElementById("chips").innerHTML=[["","All fields"]].concat(Object.keys(F).map(function(k){return[k,F[k]]})).map(function(c){return'<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(st.f===c[0])+'">'+c[1]+'</button>'}).join("")}
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+if(d.r!==undefined){st.open[d.r]=true;st.q='';st.f='';st.v='all';document.getElementById('q').value=''}else if(d.o!==undefined)st.open[d.o]=!st.open[d.o];
+else if(d.s!==undefined){if(st.sv[d.s])delete st.sv[d.s];else st.sv[d.s]=1;try{localStorage.setItem("u32",JSON.stringify(st.sv))}catch(x){}}
+else if(d.a!==undefined){if(qz.a===null){qz.a=+d.a;if(qz.q[qz.i].o[qz.a]===qz.q[qz.i].c)qz.s++}}else if(d.n){qz.i++;qz.a=null}else if(d.v){st.v=d.v;if(d.v==='quiz')newQuiz()}else if(d.f!==undefined)st.f=d.f;else return;render();if(d.r!==undefined){var c=document.getElementById('c'+d.r);if(c)c.scrollIntoView({block:'start'})}});
+document.getElementById("q").addEventListener("input",function(e){st.q=e.target.value;render()});
+document.getElementById("so").addEventListener("change",function(e){st.so=e.target.value;render()});
+render();
+</script>
+</body>
+</html>
